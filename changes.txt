@@ -16,6 +16,38 @@
                                   ACE Changes
 -------------------------------------------------------------------------------
 
+v1.4h:
+* [CHANGED] Updated NPLoader (v2.7 -> v2.8)
+* [FIXED] The game crashing on every join when Windows would not load the
+  NPLoader library. NPLoader now tells the player to check Smart App Control
+  and antivirus software and disconnects
+* [FIXED] NPLoader installing its library in the wrong folder when the game
+  runs from System64
+* [FIXED] NPLoader not loading on UT 436
+* [FIXED] Linux servers crashing on the first boot after installing or
+  upgrading ACE when older ACE versions were still installed
+* [FIXED] Several problems on Linux clients
+* [FIXED] False positive kicks on ARM64 Linux clients
+* [FIXED] Rare false positive kicks on Windows
+* [FIXED] Crashes after empty screenshots and renderer switches
+* [FIXED] Other rare client crashes
+* [FIXED] The game freezing after a failed package check
+* [FIXED] Rare server crashes when sending packets to players
+* [FIXED] Server crashes when kick details contain % characters
+* [FIXED] Clients flooding the server with reconnect attempts
+* [FIXED] Check intervals going out of range with a large
+  PeriodicCheckVariance
+* [CHANGED] The mod download link now points to github.com/OldUnreal/ACE
+* [ADDED] The package includes ACEFileList-ACEv14h.txt with the hashes of
+  this release and NPLoader, so servers accept them before the public lists
+  are updated
+* [ADDED] Renderer tweak rules now also cover the viewport manager settings
+  TextureDetail and SkinDetail, so servers can kick for Ultra Low textures
+* [ADDED] Detection of hardware ID spoofing
+* [CHANGED] Stronger detection of injected code
+* [FIXED] Incomplete AntiTweak checks
+* [CHANGED] More detail in server logs for detections
+
 v1.4g:
 * [CHANGED] Updated NPLoader (v2.6 -> v2.7) to improve installation paths
   and recovery after interrupted exports
@@ -769,6 +801,14 @@ v0.1:
 -------------------------------------------------------------------------------
                                 NPLoader Changes
 -------------------------------------------------------------------------------
+
+v2.8:
+* [FIXED] The game crashing on every join when Windows would not load the
+  NPLoader library. NPLoader now disconnects the player with a message to check
+  Smart App Control and antivirus software
+* [FIXED] NPLoader installing its library in the wrong folder when the game
+  runs from System64
+* [FIXED] NPLoader not loading on UT 436
 
 v2.7:
 * [FIXED] Initial loader installation failing when linker output has no newlines

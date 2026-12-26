@@ -22,15 +22,18 @@ however, there is an option to specify which port ACE should use.
 To configure a fixed port, add the following lines to your server's ini file:
 ===============================================================================
 
-[ACEv14g_S.ACEActor]
+[ACEv14h_S.ACEActor]
 ACEPort=<YourPort>
 bAllowOtherPorts=false
+
+Note: ACE binds UDP port ACEPort-1, not ACEPort itself. With ACEPort=7790,
+open or forward UDP port 7789.
 
 ===============================================================================
 Alternatively, you can use the default settings:
 ===============================================================================
 
-[ACEv14g_S.ACEActor]
+[ACEv14h_S.ACEActor]
 ACEPort=0
 bAllowOtherPorts=true
 

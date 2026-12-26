@@ -14,7 +14,7 @@
 
 To configure ACE, add the following lines to your server's ini file:
 
-[ACEv14g_S.ACEActor]
+[ACEv14h_S.ACEActor]
 ; Networking options
 ACEPort=0
 bAllowOtherPorts=true
@@ -120,7 +120,7 @@ use these defaults.
 * bAutoUpdateTweakList, TweakListName, TweakListPath, TweakListProviderHost,
   TweakListProviderPath: Same as the above, but for the tweak list
 
-With the default list names, place ACEFileList-ACEv14g.txt in
+With the default list names, place ACEFileList-ACEv14h.txt in
 FileListPath to load additional file hashes for this ACE release.
 
 Mods in UPackages can also provide ACEFileList-ModName.txt in FileListPath
@@ -166,7 +166,8 @@ Checking Options:
 Renderer Tweak Rules:
 ---------------------
 Enable bEnableAntiTweak. Use Renderer and the property's short name, without
-its package/class path. ACE checks registered settings on the active renderer.
+its package/class path. ACE checks registered settings on the active renderer
+and on the viewport manager, which holds TextureDetail and SkinDetail.
 Properties, including NoDrawComplexSurface, are allowed unless a Renderer rule
 restricts them. Supported types: BOOL, INT, FLOAT and STRING.
 ALLOW rules limit permitted values; DENY rules block matching values.
@@ -176,6 +177,14 @@ ALLOW	Renderer	LODBias	LE	FLOAT	4.0
 ALLOW	Renderer	AdditionalHDRExpansion	LE	FLOAT	2.0
 DENY	Renderer	HDRWhiteBalanceNits	GT	INT	200
 DENY	Renderer	NoDrawComplexSurface	EQ	BOOL	True
+DENY	Renderer	TextureDetail	GE	INT	3
+
+TextureDetail and SkinDetail are numbers: 0 = High, 1 = Medium, 2 = Low and
+3 = Ultra Low. The last example kicks players who use Ultra Low world
+textures. It does not matter whether they set it in the menu, in the ini or
+with a console command.
+In console commands, put Ultra Low in quotes:
+set ini:Engine.Engine.ViewportManager TextureDetail "Ultra Low"
 
 Reconnect clients after changing the selected properties. Disable
 bAutoUpdateTweakList when maintaining a local list.
